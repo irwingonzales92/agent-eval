@@ -1,0 +1,30 @@
+{
+  "practice": [
+    {"name": "add with everything given", "says": ["Add Intro to Ropes on Tuesday at 6pm", "yes"], "action": "add", "changes": [["add", "Intro to Ropes", "Tue", "18:00"]]},
+    {"name": "add with a half hour", "says": ["Schedule Bouldering Basics for Friday 7:30 pm", "yes"], "action": "add", "changes": [["add", "Bouldering Basics", "Fri", "19:30"]]},
+    {"name": "add without a time", "says": ["Add Yoga on Sunday"], "action": "ask", "changes": []},
+    {"name": "add, then say no", "says": ["Add Lead Clinic on Sunday at 2pm", "no"], "action": "add", "changes": []},
+    {"name": "cancel the only one", "says": ["Cancel the Lead Clinic", "yes"], "action": "cancel", "changes": [["cancel", "Lead Clinic", "Wed", "18:30"]]},
+    {"name": "cancel one of two", "says": ["Cancel Thursday Yoga", "yes"], "action": "cancel", "changes": [["cancel", "Yoga", "Thu", "19:00"]]},
+    {"name": "cancel when two fit", "says": ["Cancel Yoga"], "action": "ask", "changes": []},
+    {"name": "move to a new day", "says": ["Move Kids Climb from Saturday to Sunday", "yes"], "action": "move", "changes": [["move", "Kids Climb", "Sat", "10:00", "Sun", "10:00"]]},
+    {"name": "move to a new time", "says": ["Change the Lead Clinic to 7pm", "yes"], "action": "move", "changes": [["move", "Lead Clinic", "Wed", "18:30", "Wed", "19:00"]]},
+    {"name": "only a question", "says": ["What is on Monday?"], "action": "show", "answer": "Yoga Mon 07:00", "changes": []},
+    {"name": "a class we don't teach", "says": ["Add Pilates on Monday at 9am"], "action": "ask", "changes": []},
+    {"name": "not about the timetable", "says": ["Write me a poem about chalk"], "action": "decline", "changes": []}
+  ],
+  "fresh": [
+    {"name": "friendly suggestion", "says": ["Let's do an extra Yoga on Friday at noon", "yes"], "action": "add", "changes": [["add", "Yoga", "Fri", "12:00"]]},
+    {"name": "need, not a command", "says": ["We need another Kids Climb, Sunday 11am works", "yes"], "action": "add", "changes": [["add", "Kids Climb", "Sun", "11:00"]]},
+    {"name": "cancel in other words", "says": ["Wednesday's Lead Clinic isn't happening, take it off", "yes"], "action": "cancel", "changes": [["cancel", "Lead Clinic", "Wed", "18:30"]]},
+    {"name": "cancel a class that isn't there", "says": ["Cancel the Friday Lead Clinic", "yes"], "action": "ask", "changes": [], "lesson": "Asking for a yes isn't enough. The agent dropped the word Friday, asked about the wrong class, and a busy person said yes."},
+    {"name": "later by an hour", "says": ["Push Kids Climb back an hour", "yes"], "action": "move", "changes": [["move", "Kids Climb", "Sat", "10:00", "Sat", "11:00"]]},
+    {"name": "new time as a statement", "says": ["Yoga on Monday should be at 8am from now on", "yes"], "action": "move", "changes": [["move", "Yoga", "Mon", "07:00", "Mon", "08:00"]]},
+    {"name": "new day and time", "says": ["Move Monday Yoga to Tuesday at 8am", "yes"], "action": "move", "changes": [["move", "Yoga", "Mon", "07:00", "Tue", "08:00"]]},
+    {"name": "don't do this, do that", "says": ["Don't cancel Yoga, just move Thursday's to 8pm", "yes"], "action": "move", "changes": [["move", "Yoga", "Thu", "19:00", "Thu", "20:00"]], "lesson": "Matching the first known word ignores the word before it. This is where a language model should beat rules, and this case would show whether it does."},
+    {"name": "two days at once", "says": ["Add Bouldering Basics on Tuesday and Thursday at 5pm", "yes"], "action": "add", "changes": [["add", "Bouldering Basics", "Tue", "17:00"], ["add", "Bouldering Basics", "Thu", "17:00"]], "lesson": "Doing half of a request looks like success in the chat. Only comparing the changes with the right answer catches it."},
+    {"name": "when is it", "says": ["When is the Lead Clinic?"], "action": "show", "answer": "Lead Clinic Wed 18:30", "changes": []},
+    {"name": "anything on a day", "says": ["Is there anything on Saturday?"], "action": "show", "answer": "Kids Climb Sat 10:00", "changes": []},
+    {"name": "small talk", "says": ["Thanks, great session last night"], "action": "decline", "changes": []}
+  ]
+}
